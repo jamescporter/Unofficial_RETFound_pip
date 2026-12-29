@@ -1,3 +1,5 @@
+> **Retained upstream documentation.** This is a historical README snapshot from the original [RETFound project](https://github.com/rmaphoh/RETFound_MAE), not a claim that this unofficial distribution is the official repository. The original maintainer contacts, installation and source-checkout training instructions below belong to upstream. For this package, see [the root README](../README.md) and [maintenance notes](../MAINTENANCE.md).
+
 ## RETFound - A foundation model for retinal images
 
 
