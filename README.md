@@ -24,24 +24,23 @@ pip install retfound-unofficial
 
 ## Usage
 
-Once installed, the modules from the original repository can be imported natively into your Python environment. 
+The package provides RETFound source modules under the `retfound` namespace. Distinguish the installed release from the current source checkout: the architecture factory names can differ by upstream revision. In this checkout, [models_vit.py](retfound/models_vit.py) defines `RETFound_mae`, not the older `vit_large_patch16` name. For reference, the checkout's MAE architecture factory is called as follows:
 
 ```python
-from retfound.models_vit import vit_large_patch16
-import torch
+from retfound.models_vit import RETFound_mae
 
-# Example: Instantiate the model architecture
-model = vit_large_patch16(num_classes=5, drop_path_rate=0.1)
-
-# Note: You must write standard PyTorch code to load your downloaded weights into this model instance
-# e.g., model.load_state_dict(torch.load('/path/to/RETFound_mae_natureCFP.pth')['model'])
+model = RETFound_mae(img_size=224, num_classes=5, drop_path_rate=0.1, global_pool=True)
 ```
+
+This is a source-level architecture example, not a statement that a particular released wheel or checkpoint has been tested. It does not load pretrained weights. Check that your installed release, checkpoint, pooling and preprocessing settings are compatible.
+
+The retained [upstream README](retfound/RF_README.md) and training examples assume a source checkout; they are not a verified installed-package command-line workflow. See [maintenance and reproducibility notes](MAINTENANCE.md) for existing limitations. Continue to use the separate [PyPI package](https://pypi.org/project/retfound-unofficial/) identity for installations.
 
 ## Acknowledgements and Citation
 
 All intellectual property, model architecture, and original code belong to the RETFound authors at UCL and Moorfields Eye Hospital. This repository is solely a packaging convenience. 
 
-If you utilise this code in your research, please cite the original papers:
+If you utilise this code in your research, please cite the original papers and the packaging release as appropriate; the latter is recorded in [CITATION.cff](CITATION.cff).
 
 ```bibtex
 @article{zhou2023foundation,
@@ -62,6 +61,6 @@ If you utilise this code in your research, please cite the original papers:
       eprint={2509.03421},
       archivePrefix={arXiv},
       primaryClass={eess.IV},
-      url={[https://arxiv.org/abs/2509.03421](https://arxiv.org/abs/2509.03421)}, 
+      url={https://arxiv.org/abs/2509.03421}, 
 }
 ```
